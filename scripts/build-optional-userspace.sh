@@ -267,7 +267,7 @@ if "$has_openvx"; then
         "$ROOT/packaging/userspace/openvx-env.in" > "$root/usr/bin/stm32mp2-gpu-openvx-env"
     chmod 0755 "$root/usr/bin/stm32mp2-gpu-openvx-env"
     write_control "$root" "$package" 'STM32MP2 GCNANO OpenVX runtime' \
-        "$base_dep, stm32mp2-gpu-libclc (= ${pkgver}), ${kernels} (= ${pkgver})"
+        "$base_dep, stm32mp2-gpu-libclc (= ${pkgver}), ${kernels} (= ${pkgver}), libstdc++6, libgcc-s1"
     write_ldconfig_hooks "$root"
     finish_pkg "$root" "$package"
 fi

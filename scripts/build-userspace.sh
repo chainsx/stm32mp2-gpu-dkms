@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Build the OpenSTLinux default GCNANO graphics closure for Debian-family
-# systems. GCNANO remains in a private directory to avoid dpkg file ownership
-# collisions, but that directory is registered first with ldconfig so direct
-# Vivante EGL/GBM/GLES/OpenVG libraries become the default runtime provider.
+# systems. GCNANO remains in a private directory and is activated explicitly
+# through a wrapper. A global ldconfig preference would replace Debian's EGL,
+# GBM and GLES provider for every process, including GLVND applications.
 set -Eeuo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
@@ -72,8 +72,8 @@ pkgroot="$work/pkgroot"
 pkgver="$(package_version "$version" "$release_date")"
 package=stm32mp2-gpu-userspace
 libdir=/usr/lib/aarch64-linux-gnu/stm32mp2-gpu
-mkdir -p "$pkgroot/DEBIAN" "$pkgroot$libdir" "$pkgroot/etc/ld.so.conf.d" \
-  "$pkgroot/usr/lib/stm32mp2-gpu" "$pkgroot/usr/share/doc/$package"
+mkdir -p "$pkgroot/DEBIAN" "$pkgroot$libdir" \
+  "$pkgroot/usr/lib/stm32mp2-gpu" "$pkgroot/usr/bin" "$pkgroot/usr/share/doc/$package"
 
 copy_exact() {
   local name="$1"
@@ -116,70 +116,66 @@ ensure_unversioned_link libGLESv1_CM
 ensure_unversioned_link libGLESv2
 ensure_unversioned_link libOpenVG
 
-# Global selection is safe only when the vendor binaries expose the exact
-# sonames used by normal Debian/Ubuntu applications. Fail the build otherwise.
-require_soname() {
-  local pattern="$1" expected="$2" file actual
-  file="$(find "$pkgroot$libdir" -maxdepth 1 -type f -name "$pattern" -printf '%p\n' | LC_ALL=C sort -V | head -n 1 || true)"
-  [[ -n "$file" ]] || die "cannot find vendor library matching $pattern"
-  actual="$(readelf -d "$file" 2>/dev/null | sed -n 's/.*SONAME.*\[\([^]]*\)\].*/\1/p' | head -n 1)"
-  [[ "$actual" == "$expected" ]] || die "incompatible GCNANO SONAME for $(basename "$file"): expected $expected, got ${actual:-none}"
-}
-require_soname 'libEGL.so.*' 'libEGL.so.1'
-require_soname 'libgbm.so.*' 'libgbm.so.1'
-require_soname 'libGLESv1_CM.so.*' 'libGLESv1_CM.so.1'
-require_soname 'libGLESv2.so.*' 'libGLESv2.so.2'
-require_soname 'libOpenVG.so.*' 'libOpenVG.so.1'
-
-# Do not overwrite files owned by libglvnd/Mesa.  Their packages remain
-# co-installable so APT dependencies such as kmscube continue to resolve. The
-# numeric filename ensures the vendor direct ABI appears first in ld.so.cache.
-printf '%s\n' "$libdir" > "$pkgroot/etc/ld.so.conf.d/00-stm32mp2-gpu.conf"
-
 cat > "$pkgroot/usr/lib/stm32mp2-gpu/graphics-stack-check" <<CHECK
 #!/bin/sh
 set -eu
 libdir='$libdir'
 status=0
 check_provider() {
-  soname="\$1"
-  resolved="\$(ldconfig -p 2>/dev/null | awk -v soname="\$soname" '\$1 == soname {print \$NF; exit}')"
-  case "\$resolved" in
-    "\$libdir"/*) printf '%s -> %s\n' "\$soname" "\$resolved" ;;
-    *) echo "\$soname: expected GCNANO provider under \$libdir, got \${resolved:-not-found}" >&2; status=1 ;;
-  esac
+  pattern="\$1"
+  file="\$(find "\$libdir" -maxdepth 1 -type f -name "\$pattern" -print | LC_ALL=C sort -V | head -n 1 || true)"
+  [ -n "\$file" ] || { echo "\$pattern: missing under \$libdir" >&2; status=1; return; }
+  if ! LD_LIBRARY_PATH="\$libdir\${LD_LIBRARY_PATH:+:\$LD_LIBRARY_PATH}" ldd "\$file" 2>&1 | grep -q 'not found'; then
+    printf '%s -> %s\n' "\$pattern" "\$file"
+  else
+    echo "\$pattern: unresolved dependency" >&2
+    status=1
+  fi
 }
-check_provider libEGL.so.1
-check_provider libgbm.so.1
-check_provider libGLESv1_CM.so.1
-check_provider libGLESv2.so.2
-check_provider libOpenVG.so.1
+check_provider 'libEGL.so.*'
+check_provider 'libgbm.so.*'
+check_provider 'libGLESv1_CM.so.*'
+check_provider 'libGLESv2.so.*'
+check_provider 'libOpenVG.so.*'
 exit "\$status"
 CHECK
 chmod 0755 "$pkgroot/usr/lib/stm32mp2-gpu/graphics-stack-check"
 
+cat > "$pkgroot/usr/lib/stm32mp2-gpu/gpu-env" <<ENV
+#!/bin/sh
+set -eu
+if [ "\$#" -eq 0 ]; then
+    echo "Usage: stm32mp2-gpu-env COMMAND [ARGUMENT ...]" >&2
+    exit 64
+fi
+export VIVANTE_SDK_DIR="/usr"
+export LD_LIBRARY_PATH="$libdir\${LD_LIBRARY_PATH:+:\$LD_LIBRARY_PATH}"
+exec "\$@"
+ENV
+chmod 0755 "$pkgroot/usr/lib/stm32mp2-gpu/gpu-env"
+ln -s /usr/lib/stm32mp2-gpu/gpu-env "$pkgroot/usr/bin/stm32mp2-gpu-env"
+
 upstream_commit="$(get_upstream_commit "$source_dir")"
 cat > "$pkgroot/usr/share/doc/$package/README.Debian" <<DOC
-STM32MP2 GCNANO global graphics provider
-=========================================
+STM32MP2 GCNANO graphics provider
+=================================
 
 This package follows the OpenSTLinux default GCNANO feature set: EGL, GBM,
 GLESv1, GLESv2, OpenVG, libGAL, libVSC and libGLSLC.
 
 The Vivante libraries are stored in $libdir to avoid overwriting files owned by
-Debian/Ubuntu GLVND and Mesa packages.  /etc/ld.so.conf.d/00-stm32mp2-gpu.conf
-places that directory first in the dynamic-linker cache. Ordinary applications
-therefore resolve the compatible direct GCNANO ABI by default, without
-LD_LIBRARY_PATH or a wrapper command.
+Debian/Ubuntu GLVND and Mesa packages. Vendor libraries remain unmodified.
+The explicit wrapper below supplies the private library directory when a
+command needs the complete stack.
 
 GLVND/Mesa packages are deliberately left installed: they satisfy APT package
 dependencies and remain fallback libraries if this package is removed. This
 package does not replace libGL/GLX, libdrm, Wayland, Mesa DRI drivers, OpenCL or
 Vulkan.
 
-Verify default resolution after installation:
+Verify the isolated stack after installation:
   /usr/lib/stm32mp2-gpu/graphics-stack-check
-  ldconfig -p | grep -E 'libEGL.so.1|libgbm.so.1|libGLESv1_CM.so.1|libGLESv2.so.2|libOpenVG.so.1'
+  /usr/lib/stm32mp2-gpu/gpu-env eglinfo
 
 Installer: $(basename "$installer")
 Upstream commit: $upstream_commit
@@ -206,8 +202,8 @@ Replaces: gcnano-userland
 Provides: gcnano-userspace
 Description: STM32MP2 Vivante GCNANO global EGL/GBM/GLES runtime
  OpenSTLinux-aligned GCNANO EGL, GBM, GLESv1, GLESv2 and OpenVG runtime.
- Vendor libraries are the default linker-selected provider while Debian/Ubuntu
- GLVND and Mesa packages remain installed to satisfy application dependencies.
+ Vendor libraries remain isolated from Debian/Ubuntu GLVND and Mesa. Use
+ /usr/lib/stm32mp2-gpu/gpu-env to activate the vendor provider for a command.
 CONTROL
 
 cat > "$pkgroot/DEBIAN/postinst" <<'POSTINST'

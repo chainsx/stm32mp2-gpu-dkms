@@ -24,10 +24,11 @@ grep -q 'git push origin HEAD:main' "$ROOT/.github/workflows/build-publish.yml"
 ! git -C "$ROOT" check-ignore -q generated-test.deb
 ! git -C "$ROOT" check-ignore -q KEY.gpg
 
-# Debian/Ubuntu global-provider policy: GCNANO is first in ld.so.cache, while
-# GLVND and Mesa remain co-installable for normal APT dependency resolution.
-grep -q '00-stm32mp2-gpu.conf' "$ROOT/scripts/build-userspace.sh"
-grep -q 'require_soname' "$ROOT/scripts/build-userspace.sh"
+# Debian/Ubuntu provider policy: GCNANO remains private and is activated by an
+# explicit wrapper, while GLVND and Mesa remain co-installable.
+grep -q 'gpu-env' "$ROOT/scripts/build-userspace.sh"
+! grep -q '00-stm32mp2-gpu.conf' "$ROOT/scripts/build-userspace.sh"
+grep -q 'Vendor libraries remain unmodified' "$ROOT/scripts/build-userspace.sh"
 grep -q 'libwayland-server0' "$ROOT/scripts/build-userspace.sh"
 grep -q 'Conflicts: gcnano-userland' "$ROOT/scripts/build-userspace.sh"
 ! grep -qE 'Conflicts:.*(libegl|libgbm|libgles|libglvnd|mesa)' "$ROOT/scripts/build-userspace.sh"
@@ -112,8 +113,8 @@ dpkg-deb -f "$userspace" Conflicts | grep -qx 'gcnano-userland'
 ! dpkg-deb -f "$userspace" Provides | grep -Eq '(libegl|libgbm|libgles)'
 
 dpkg-deb -c "$userspace" > "$work/userspace.contents"
-grep -q '00-stm32mp2-gpu.conf' "$work/userspace.contents"
 grep -q 'graphics-stack-check' "$work/userspace.contents"
+grep -q 'gpu-env' "$work/userspace.contents"
 grep -q 'libEGL.so ->' "$work/userspace.contents"
 grep -q 'libGLESv2.so ->' "$work/userspace.contents"
 
@@ -122,7 +123,6 @@ test ! -e "$work/control/preinst"
 test -x "$work/control/postinst"
 
 dpkg-deb -x "$userspace" "$work/root"
-grep -qx '/usr/lib/aarch64-linux-gnu/stm32mp2-gpu' \
-  "$work/root/etc/ld.so.conf.d/00-stm32mp2-gpu.conf"
+! test -e "$work/root/etc/ld.so.conf.d/00-stm32mp2-gpu.conf"
 
-echo 'STM32MP2 global-provider template checks passed.'
+echo 'STM32MP2 isolated-provider template checks passed.'
