@@ -8,11 +8,11 @@ Depends: dkms (>= 2.8.4), kmod, make, gcc
 Conflicts: gcnano-dkms
 Replaces: gcnano-dkms
 Filename: ./stm32mp2-gpu-dkms_6.4.21+20250226-6_all.deb
-Size: 498326
-MD5sum: a0e49123ecf987298add7a8ce11591d7
-SHA1: dc0a2fe31e383b84318bba2c4902571bba2710cf
-SHA256: 7e58d4319e10c3ce7fd8b698bb7326c4a5954dccd3652a69df41e6edfb1acfd2
-SHA512: 0b8e27bd22f4714e3cbf27a96671e22d8e2821d7162a2a9bd8be03dd61794349c11b758a791d53e766d566108d166fcabc1ea1588429dfa0fe17701eacb8e46b
+Size: 498398
+MD5sum: 5a9add3d7ccff608e391e082f11bf91e
+SHA1: be8dcfd6f77ce8432e63de1139a42cfec3a61a2d
+SHA256: c63422641dd099871b14bb3bf6a58f67f4e00ad939bec8ce42f319088b8b6be4
+SHA512: 99b4864231f61f4e13ab421f6f3ada7c5a545ee0e8268e0dd1a253397b6335f2b49388c1409e2376979bba7d704e0a196fe42c94f01a5a66dff0e695f799399a
 Description: STM32MP2 Vivante GCNANO galcore module source for DKMS
  This package contains ST's GCNANO galcore module source and registers it with
  DKMS. It builds only on arm64 and always targets SOC_PLATFORM=st-mp2.
@@ -27,11 +27,11 @@ Maintainer: chainsx <chainsx@users.noreply.github.com>
 Depends: stm32mp2-gpu-dkms (= 6.4.21+20250226-6), stm32mp2-gpu-userspace (= 6.4.21+20250226-6)
 Recommends: stm32mp2-gpu-full (= 6.4.21+20250226-6)
 Filename: ./stm32mp2-gpu-driver_6.4.21+20250226-6_all.deb
-Size: 990
-MD5sum: bb9abbb3cc0e8019e769e7b9aae5438e
-SHA1: 15c4d1ae0c1a22fad8390e2953d8cdaa7cc373dc
-SHA256: 6e7578099360784e5158616ffda0b8c10748215c444cb517b299ed6c167d792c
-SHA512: 07efded23e8d775e3d987b5111908bcf1bca208c8836470b74454ce2a766e46ae8d547c88168920f6ad968acc14ab1c4a49e2945d5549c90e6c793da036c0b69
+Size: 992
+MD5sum: 79a13f9c94a41d74e854f7e20fe7f2f5
+SHA1: 03af6febc7793df843a92570a890042757dd1cf0
+SHA256: f950bacfa92c5c13a459241846f7f220f877f01db0058be3046ea56c8e76a2db
+SHA512: 20b81ad15693b9d25aa6c2d09b1fab5eaf761cf8d76df1917aa167104876005b1f439ba612f13f6f1944360ff1e01f42fdd0779ca3f8c249eafb23e8bc4b8a2c
 Description: Meta-package for the STM32MP2 Vivante GCNANO driver stack
  This package installs a matched STM32MP2 DKMS galcore module source package and
  the matching ST GCNANO arm64 user-space driver payload.
@@ -45,11 +45,11 @@ Section: libs
 Maintainer: chainsx <chainsx@users.noreply.github.com>
 Depends: stm32mp2-gpu-userspace (= 6.4.21+20250226-6), stm32mp2-gpu-libclc (= 6.4.21+20250226-6),stm32mp2-gpu-libspirv (= 6.4.21+20250226-6),stm32mp2-gpu-opencl (= 6.4.21+20250226-6),stm32mp2-gpu-vulkan (= 6.4.21+20250226-6),stm32mp2-gpu-openvx-kernels (= 6.4.21+20250226-6),stm32mp2-gpu-openvx (= 6.4.21+20250226-6)
 Filename: ./stm32mp2-gpu-full_6.4.21+20250226-6_arm64.deb
-Size: 1882
-MD5sum: cc7adba5462143d4944758d05ee2fcf4
-SHA1: 3c1598a186eb12a6b323507d6b1a014ee1c0da89
-SHA256: 7d17d4265f08d166e277e15f1f022eb706699039dcc1dac2f5e49572342f079c
-SHA512: a021a55a2808674ef6b138117e61215727a82183375381a01ed00526d6fa66f45708d1a7dd4df71443829cdfb4108104a8f56be8823ee8635f88f9c629bc30a9
+Size: 1884
+MD5sum: d664c202f7d3e6b623708e8e986b268d
+SHA1: a33587e3dad40ca83a0b3bec22cad2991541617e
+SHA256: a26513e232ed8fcff2e2180210bd767755e1fc0fdd24d05e244c562805fdb4b3
+SHA512: 1d73fc3c2c1d9290f3595613c127755657898c30eee9b85b7966195678f07da1ebb340b9fbc9618f333779d1f7b1c46a11f91d75bf949d06323488cc75f0e686
 Description: STM32MP2 GCNANO complete OpenSTLinux feature set
  GCNANO component split to mirror OpenSTLinux gcnano-userland runtime grouping.
  This package is generated only when the selected ST installer contains its full
@@ -64,11 +64,11 @@ Section: libs
 Maintainer: chainsx <chainsx@users.noreply.github.com>
 Depends: stm32mp2-gpu-userspace (= 6.4.21+20250226-6)
 Filename: ./stm32mp2-gpu-libclc_6.4.21+20250226-6_arm64.deb
-Size: 736830
-MD5sum: b095a045627647a54739b30ce4122551
-SHA1: d3b1dc41ca198706023e0be2d4ed133743492dfe
-SHA256: 1f75da4cdb34b77de5590e6a7c8bee9f17ff3f80c72ff7f14bc7f81e73b36b57
-SHA512: 34f0aca29b977893686c3c5bb6a05230ef43d3b9399e78a3f7dd432dc3e49b08a2169d09e044e9b8eef51b82c2104962d038e2b06697fb0cd4dc9f90db53abe2
+Size: 737138
+MD5sum: 97176ddf464fff15d521f5b7205b6b2f
+SHA1: 1fc7110dc105536c3bb0b5e122debfb626580c99
+SHA256: 0d342efd38e017b53f78366218f9d7f28b97e040d4ad7365d372968f9937ef90
+SHA512: 82781bf75e3936c034135e09a79fbc8c5d7871e4f5044577ad2f88ca431cc19238e735061213efdea5f64044be7521b9ce57b4e197efcfefc95e4d2d7af2bc91
 Description: STM32MP2 GCNANO OpenCL compiler support library
  GCNANO component split to mirror OpenSTLinux gcnano-userland runtime grouping.
  This package is generated only when the selected ST installer contains its full
@@ -83,11 +83,11 @@ Section: libs
 Maintainer: chainsx <chainsx@users.noreply.github.com>
 Depends: stm32mp2-gpu-userspace (= 6.4.21+20250226-6)
 Filename: ./stm32mp2-gpu-libspirv_6.4.21+20250226-6_arm64.deb
-Size: 103104
-MD5sum: 76478696fa55dee575ca3b7612fa7f47
-SHA1: ee76b116a962e74a1afed53d2dd308a625cd1c9e
-SHA256: 82b46eda905099c2384f9d0c99892642169d2523e880580cd4414a30f69eaf14
-SHA512: 4ba4531b111236f7a557313651a5d011fe9c748ad02e49c84de9b75cb3627d78bbb2b279caf9bb3e24b1fd6e1093a2275c0f74ec8524f775801e6df620e43064
+Size: 103102
+MD5sum: 9afffd5722a2551b722a4c354ba40849
+SHA1: b468f828ddf6a51ac53c6f7d5912fb18b5a9e807
+SHA256: 9b40edb4383eb430f3aae8e3bf8e3f7db77e288eea09625400e5159676ddfe66
+SHA512: db7549f140133af1a1fe8bb1730dbdd79fab77dcc48ff34e0782142dd32d6f7e651c4a61827c3b15030f690c37003df38367831a5931e1a4c8325fba1143e1ae
 Description: STM32MP2 GCNANO SPIR-V support library
  GCNANO component split to mirror OpenSTLinux gcnano-userland runtime grouping.
  This package is generated only when the selected ST installer contains its full
@@ -102,11 +102,11 @@ Section: libs
 Maintainer: chainsx <chainsx@users.noreply.github.com>
 Depends: stm32mp2-gpu-userspace (= 6.4.21+20250226-6), stm32mp2-gpu-libclc (= 6.4.21+20250226-6), stm32mp2-gpu-libspirv (= 6.4.21+20250226-6), ocl-icd-libopencl1 | libopencl1, libwayland-server0, libwayland-client0, libdrm2, libffi8
 Filename: ./stm32mp2-gpu-opencl_6.4.21+20250226-6_arm64.deb
-Size: 226124
-MD5sum: 8d784835de7277d209add3d71726de9d
-SHA1: 6529d2702ea7416539eda09ce429e47643329dd2
-SHA256: a930413e73c43a7059021beea5cff8e50e1be39ea9c7f6d2f87bfe35191a6104
-SHA512: 56fbe16a0f76b1002ddddd418688796f8d6a49e3ec2c7bf3abfe9aff7d00b042f7be10a8074ad28d44940cac0aa6ee3c679b54e8f69424cb26179609790ac014
+Size: 225572
+MD5sum: badb4fbf2ca66b58ef95da828ce3fe0f
+SHA1: cb5d5adec6f1496e7c6b9ffd136617a9c07bfcae
+SHA256: 5e11305dbabbefed4ec4f93fb4e41acd2af7f9627b1845e45fe688de2774a680
+SHA512: 5d2207536364a0368fbfe35f43c84c130b87843471fa1596971d425cfce795fe5fc4cca6e9cef531ed3cea82d1e84d7691a2f4e8b2a353de3500983a90efc578
 Description: STM32MP2 GCNANO OpenCL ICD driver
  GCNANO component split to mirror OpenSTLinux gcnano-userland runtime grouping.
  This package is generated only when the selected ST installer contains its full
@@ -121,11 +121,11 @@ Section: libs
 Maintainer: chainsx <chainsx@users.noreply.github.com>
 Depends: stm32mp2-gpu-userspace (= 6.4.21+20250226-6)
 Filename: ./stm32mp2-gpu-openvx-kernels_6.4.21+20250226-6_arm64.deb
-Size: 2523130
-MD5sum: 6c661b69c2c1a5381bb3a51b8bcb6505
-SHA1: 30cd90270c56f944c74ad81a66fe3f8d2b20d1e0
-SHA256: a2ad0d3c8f1fa6d1c8cb3a2850c87ae1e47fad1f2a171c72cd99ead66239283f
-SHA512: 38042eb8badf7c84ad85bbf578ea6236c2bdc4e9a575f8b8092fd5df715a0c715b4c961c05168fdc4ae83a3cf710589c1972e99d0b76689cc94d305397737300
+Size: 2523834
+MD5sum: 5cd31dfdd9e0634d1ce64622a18b8be7
+SHA1: e67e29dbaad457e51dabdf1d9f83e50d2a2db31f
+SHA256: ddc8a648975d6dcf76a6e7badc346ed3f6e4301a6abdaa7d1396b460f9b39170
+SHA512: a3c445c23fc130b6f8b870ba6630500afa2e7cf7a9062f183c931dfea788c5d4a4d23251b68730ec4f9c50e66409cf64bf4ddf43f5aaacdf4ef96e4d696284e4
 Description: STM32MP2 GCNANO OpenVX kernel binaries
  GCNANO component split to mirror OpenSTLinux gcnano-userland runtime grouping.
  This package is generated only when the selected ST installer contains its full
@@ -138,13 +138,13 @@ Multi-Arch: same
 Priority: optional
 Section: libs
 Maintainer: chainsx <chainsx@users.noreply.github.com>
-Depends: stm32mp2-gpu-userspace (= 6.4.21+20250226-6), stm32mp2-gpu-libclc (= 6.4.21+20250226-6), stm32mp2-gpu-openvx-kernels (= 6.4.21+20250226-6)
+Depends: stm32mp2-gpu-userspace (= 6.4.21+20250226-6), stm32mp2-gpu-libclc (= 6.4.21+20250226-6), stm32mp2-gpu-openvx-kernels (= 6.4.21+20250226-6), libstdc++6, libgcc-s1
 Filename: ./stm32mp2-gpu-openvx_6.4.21+20250226-6_arm64.deb
-Size: 3660244
-MD5sum: a8f053bbe5fd7d7a5976decaae52747f
-SHA1: 2668e324738c37cf89fa49f03e6b74657a0ba3b9
-SHA256: 888a187277a704d982ba9d4f699e5f551f4b52095e06bcee933c4b985b1d8c5c
-SHA512: 54c094fd135cb0de82ba164dd3380a01a3677fee87903aebe9c9ede87860815da559659aeed4626166bf8826561ba7f23a94b7c5de1b87d22123b81e2b7cd4f1
+Size: 3660236
+MD5sum: 9a9605d5cf4bda8551d23753020c358a
+SHA1: 2d536f2762f8fe5c0114e34d051221beebd6cbed
+SHA256: 71bb0216adcb696a03a6e886f7e57c13ca3905e9572cd3f63420c8606839b33e
+SHA512: e66e33ba2ceac2135c6a0c329f6c4eb0e809480d81c33efa942ca4374bdd8615994078a7a3b9daf11d9a72a5ed5631c0094a6ca6db1490e49840b35d90dbeb79
 Description: STM32MP2 GCNANO OpenVX runtime
  GCNANO component split to mirror OpenSTLinux gcnano-userland runtime grouping.
  This package is generated only when the selected ST installer contains its full
@@ -158,11 +158,11 @@ Section: libdevel
 Maintainer: chainsx <chainsx@users.noreply.github.com>
 Depends: stm32mp2-gpu-full (= 6.4.21+20250226-6), pkgconf | pkg-config
 Filename: ./stm32mp2-gpu-sdk_6.4.21+20250226-6_arm64.deb
-Size: 200354
-MD5sum: 188a6fee18b92b791ac1fa2169d59c0f
-SHA1: 8b9ffb437578cec4453be14cef66804c27feef17
-SHA256: d8679c8d6357b6adab3b1e8bc452d05609ee7c3d51f0d1820429a8b969250d5e
-SHA512: d9be750f9945cff2548fe3cabdf4e6c213460ba8b17b84e6d9c5ca4dfee8e5958da904f48d8d9a9e588516ca637b6fb400450a40fe63ad2a2e71728903551adc
+Size: 200242
+MD5sum: bcaae2c3f39b7913a985cf4b059c90b9
+SHA1: 58444ace333d8f277cf4d339b2de58ff2935ec4d
+SHA256: a7947a7cecceeffaf6854fd21c0621a8263d26ee487d2e62f1632db8f96a0976
+SHA512: 6c9fef819d5d23ba283fa449d5997ef77a3423bca45ba0da5d250212055de7218113faf45566e5d1d49d74a44b6c6bbb8ebad2d5a4ce27ea4abc7527752913e3
 Description: Development SDK for the STM32MP2 Vivante GCNANO stack
  This package contains every header and pkg-config file supplied by the selected
  ST GCNANO installer, plus development links not already owned by a runtime
@@ -181,15 +181,15 @@ Recommends: libwayland-egl1
 Conflicts: gcnano-userland
 Replaces: gcnano-userland
 Filename: ./stm32mp2-gpu-userspace_6.4.21+20250226-6_arm64.deb
-Size: 3607606
-MD5sum: a9ac9fde896a1e4de83367da8ef9dc4e
-SHA1: 39eead7f503da4ff5b83fb540c8259592bb0fcc3
-SHA256: 499278999cfb921674f404c270eaceee952455c2825e0714800b195d52ccdd66
-SHA512: fe6e611197a39f70fa9157e0fa64d1440c24e2e39f8ad878e5ee5b070fb90acad4d081b1feabbf71bfb4f4313a7c405ea4f84d5cb21010b98f3c4425d08bc7a9
+Size: 3608054
+MD5sum: 310f6ef5115fc0dffe451fa566aa26aa
+SHA1: f6aaa26da584df981728c8158fe3962bc04583fe
+SHA256: 135b2391cd0bb42a7d0fa8f9c076b4820eb5c98cf8cd3b46f18f140945b7a4b9
+SHA512: 801cc069ffdc193690e428ed3c5f02382e2b7aaa1c3ced13395873c59534c1de659000e1002b6ae22f89cfbd12e469c9eeb27980404767113a1146d3872003d4
 Description: STM32MP2 Vivante GCNANO global EGL/GBM/GLES runtime
  OpenSTLinux-aligned GCNANO EGL, GBM, GLESv1, GLESv2 and OpenVG runtime.
- Vendor libraries are the default linker-selected provider while Debian/Ubuntu
- GLVND and Mesa packages remain installed to satisfy application dependencies.
+ Vendor libraries remain isolated from Debian/Ubuntu GLVND and Mesa. Use
+ /usr/lib/stm32mp2-gpu/gpu-env to activate the vendor provider for a command.
 
 Package: stm32mp2-gpu-vulkan
 Architecture: arm64
@@ -200,11 +200,11 @@ Section: libs
 Maintainer: chainsx <chainsx@users.noreply.github.com>
 Depends: stm32mp2-gpu-userspace (= 6.4.21+20250226-6), stm32mp2-gpu-libspirv (= 6.4.21+20250226-6), libvulkan1
 Filename: ./stm32mp2-gpu-vulkan_6.4.21+20250226-6_arm64.deb
-Size: 401444
-MD5sum: 436a64e38a38315df18ed28c57c2ea96
-SHA1: 4211028bf2e37117f10e5782bc887afe667255f4
-SHA256: c7cd6c5c26ff86a8f41391073f61cd0f3e96b79762366a09960504ba9c132d7c
-SHA512: bbe5371bb0d1c6aa5ff18405fac272d8780141ecaffe75c402e22f819e9d3070581b10e347c3192e9b86462dc6f44bddb22925c6bcac97dbc8d409a7ed92800a
+Size: 402322
+MD5sum: be4c43010920effd5e35e885ce9eff47
+SHA1: 813d902fb0a7f1b6502e3d061ae91fa71b249eb5
+SHA256: 6b33f26b1bdde2b9594a15306022fe46252fe90fcee48562aae79fa1e01729d5
+SHA512: 03b25f0609d1f4ec647d0d3cdd13ca1655a3b6b9cc1f9f127ffe1271a891a6096655672cc58f25aebe2e2a6ffdff37b894cd7afc06e31d2fc63698d8444932d4
 Description: STM32MP2 GCNANO Vulkan ICD driver
  GCNANO component split to mirror OpenSTLinux gcnano-userland runtime grouping.
  This package is generated only when the selected ST installer contains its full

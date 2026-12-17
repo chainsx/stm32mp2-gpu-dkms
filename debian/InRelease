@@ -4,34 +4,34 @@ Hash: SHA512
 Architectures: arm64 all
 Codename: ./
 Components: main
-Date: Sun, 21 Jun 2026 08:39:27 +0000
+Date: Thu, 17 Dec 2026 07:43:34 +0000
 Label: STM32MP2 GCNANO APT Archive
 Origin: chainsx/stm32mp2-gpu-dkms
 Suite: ./
 MD5Sum:
- 34fec3248c3c9cc7e46c6d8a3d4d5da3            10579 Packages
- 0e043b4a453b4a7d11b818a33125b793             3357 Packages.gz
- 4e3aefcb30c6d41e97262c92ed2e0f2c             3200 Packages.xz
- 9126879b811004b05c1401752868d53b              172 Release
+ 45e9202d6921448f57b6c01514c82e88            10595 Packages
+ cde25762d02c0f1049148e6feb7e3602             3370 Packages.gz
+ 55c0761b16cd6535185b6708b0c8d936             3216 Packages.xz
+ 1241df1dfc236825d216b62e727b0f25              172 Release
 SHA1:
- 508a798ccd3cf1977e00d22bcbc9c0e63b704bd3            10579 Packages
- d7612655461013b037cbbdd08e9910c070ebca80             3357 Packages.gz
- cbf509a6a954ec855e22206676d10b0a5682be6a             3200 Packages.xz
- cc031f34e40c7839db8201518867adf655a208ea              172 Release
+ b15b1be9a0c4fbc389f30ff0e3491a9aa3a9a2e9            10595 Packages
+ f79b85c30a04f87fc78106191a6478b71b7f4c78             3370 Packages.gz
+ 38dca274411cb5b2238a836f85014beedd914741             3216 Packages.xz
+ d4849b81bc9aa60f8eb62ae99eea131f1e38c65e              172 Release
 SHA256:
- 185ae1991ad2979788ab1b1068146b0e76be96f123833a628c8713edb81aea92            10579 Packages
- 675ea5e227beefcbb4108c242239020d95caed76a43e6a49fef31c03f84a1416             3357 Packages.gz
- 43e1f35126d9b44dc8442534ca9c129e5ad308b2b7c8b4259f99991b6caa081a             3200 Packages.xz
- c487098e97370344dd99aa045c5a46a46e679568a2588bb03668315133f95d69              172 Release
+ 4acce909e66f24ada34c778f29493e09809aaa269283bf2f0b0dadc3cbd4e007            10595 Packages
+ 71280a519266642a74e57bd0aedfd841bd46b13b70ecf866440b78f80451d8d4             3370 Packages.gz
+ 706e929f21cfc957183c0ed326a5f951901d689dc40e6c7e6838dd1311302252             3216 Packages.xz
+ e036c0a319b1bdb0d69a3e2313d6cb4cf39af681c95f2d4da25499afac22a1b3              172 Release
 SHA512:
- 73dee583205625fbbed3ac45c889c8b4945d003e0f36873233433592895a01e7394c9eb6fc68eb208d6a72b6366d0e0a4a22f5a97b6369469cf3fd92e8813e53            10579 Packages
- 317be0b390692e96d8b844476888ab823e5b5084e51db2dcc37c80f1dae2f8d3c671aa2a3149c28c60024640b50bd24de95fdf2c377721268086e901818265f3             3357 Packages.gz
- fb70ba640396ea214e65dbba0a0696b9e5b358bfa741f20079a48ebefe8436001bea4a7828f34472492084bcfde93df03636e623192dfba16ce97350f299d938             3200 Packages.xz
- 779ce280c5be2eec957d9d3755ec041efd0a2690220cd349dc082791d695b3939f3229238e90ed5ad486843d5d514b7e20c40c181c72bcf8ba3974ad1e02b3ff              172 Release
+ 14f167089057433d760cd0a6b15e853a289948a08f6b97e72a5f2987703b1978370eeeaf6cb21ec196801e26b4da61efc3ec7fc04cc30845178ae3ca2183547e            10595 Packages
+ 2ec691f7b335b7a94443be2dfe694363a2f0f8e4156e0d3525aa0a081debf89c715fb0517c5a18fd72c9bcbeb98952b9c607325132d43e21999d5b09d21c172a             3370 Packages.gz
+ 4cec7d24bd206bdaefa7676d259e952d9db148670d4cb8108947badaf5d304b847680456d8e8163f615c7d451363bd0078a062d0ccdc0fa86a9fe562ef6c6fbc             3216 Packages.xz
+ 2d9e0e64654cb024a6f3545e0d079b287dca5951953fc9d604d9726edf8bd64afe56ff25ecbfcabeec4d36fd1977a500853eb21434c7c18603c9fe6d07088b86              172 Release
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQQAkY06kNzyvwS0H+1hqpiU8Jk/JgUCajejPwAKCRBhqpiU8Jk/
-JlkSAP9/KlCw67s7SeOoVM0xS/4CgwYZqj6+GpBz2r+bTdPq3QD9FYw0TNYvy31u
-nn9DdxwvLoxpOEwjjuvC/0c2QYUVFg0=
-=WjOV
+iHUEARYKAB0WIQQAkY06kNzyvwS0H+1hqpiU8Jk/JgUCayOSpgAKCRBhqpiU8Jk/
+Jt4XAQCR5LDnT0qvoHEx928L92GIeFK6rj2e+l7JEVGiZXcX8wD/R8BNCNEpw3Un
+zHa636fEcN7FcGxQIpH8ZBs6bEy7HAQ=
+=Ub+7
 -----END PGP SIGNATURE-----
